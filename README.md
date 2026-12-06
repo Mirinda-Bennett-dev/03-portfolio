@@ -12,17 +12,18 @@ The sticky header links to every section and highlights the one you're reading.
 | Section | What a visitor finds |
 | --- | --- |
 | **Hero** | Name, role, availability, and one-click links to work and contact |
-| **Work** (`#work`) | Featured projects with highlights, tech stack, live demo, and code |
-| **Skills** (`#skills`) | Tools and techniques, grouped by category |
-| **Contact** (`#contact`) | Email and GitHub |
+| **Work** (`#work`) | Three projects as numbered chapters: screenshot, short case study, tech stack, live demo, and code |
+| **About** (`#about`) | Background, location, availability, and toolkit |
+| **Contact** (`#contact`) | Email, LinkedIn, and GitHub |
 
 ## Project structure
 
 ```
 src/
-  data/portfolio.ts     ← all content: profile, nav, projects, skills (edit here)
-  sections/             ← one component per page section (Hero, Work, Skills, Contact)
-  components/           ← reusable UI: SiteHeader, SiteFooter, ProjectCard, Badge, ThemeToggle…
+  data/portfolio.ts     ← all content: profile, nav, projects, about (edit here)
+  sections/             ← one component per page section (Hero, Work, About, Contact)
+  assets/projects/      ← project screenshots
+  components/           ← reusable UI: SiteHeader, SiteFooter, ProjectChapter, Badge, ThemeToggle…
   hooks/useActiveSection.ts  ← highlights the current section in the nav
   styles/tokens.css     ← design tokens: colors, font, borders, shadows (light + dark)
   index.css             ← layout and component styles (uses only tokens)
