@@ -62,7 +62,7 @@ export const projects: Project[] = [
       "A living library of reusable UI components built with design tokens, dark mode, and clean component APIs.",
     image: {
       src: designSystemShot,
-      alt: "Design system demo page showing primary and secondary buttons, two cards, labeled email and company inputs, and Stable, Beta and New badges.",
+      alt: "Design system demo page in the Component Kit style, showing a row of labeled color token swatches, primary and secondary buttons, and the start of a cards section.",
     },
     stack: ["React", "TypeScript", "Vite", "Design Tokens"],
     caseStudy: {
@@ -71,7 +71,7 @@ export const projects: Project[] = [
         "Button, Card, Input, Badge and Theme Toggle components on a token-based theming system, documented and deployed on Vercel.",
       decision:
         "Colors, spacing and type live in CSS custom properties. Dark mode reuses the same token names with new values — “same labels, new paint” — so no component needs its own theme logic.",
-      next: "Publish the system as an installable package, so projects that use it update automatically instead of keeping their own copies.",
+      next: "Bring the stat card and data table I built for the dashboard back into the system, so the next product can reuse them too.",
     },
     liveUrl: "https://01-design-system.vercel.app",
     repoUrl: "https://github.com/Mirinda-Bennett-dev/01-design-system",
@@ -85,7 +85,7 @@ export const projects: Project[] = [
       "A professional dashboard built on my own design system — navbar, stat cards, team table, and invite form.",
     image: {
       src: dashboardShot,
-      alt: "Bennett Analytics dashboard showing three stat cards for active users, revenue and bounce rate, a team members table with status badges, and an invite form.",
+      alt: "Bennett Analytics dashboard in the Component Kit style, showing stat cards for active users, revenue and bounce rate with arrow and Good or Watch labels, and a team members table with status badges.",
     },
     stack: ["React", "TypeScript", "My Design System"],
     caseStudy: {
@@ -93,8 +93,8 @@ export const projects: Project[] = [
       built:
         "A dashboard with a navbar, stat cards, a team table and an invite form, reusing my design system’s components and tokens. It redeploys on Vercel with every push.",
       decision:
-        "New pieces like the stat cards and team table are built on the system’s existing tokens for surfaces, spacing and text, so the product stays consistent with the system.",
-      next: "The trend figures show good and bad news with green and red alone. I’d move those colors into tokens and add up and down arrows, so the meaning doesn’t depend on color.",
+        "Meaning never relies on color alone. Trend figures pair an arrow with a “Good” or “Watch” label, and every team status is written out, so the dashboard works for colorblind visitors and screen readers.",
+      next: "Make Reports and Settings real pages, and load the figures from live data instead of sample numbers.",
     },
     liveUrl: "https://02-dashboard-nine.vercel.app/",
     repoUrl: "https://github.com/Mirinda-Bennett-dev/02-dashboard",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
         "Section navigation that highlights where you are, a token-based light and dark theme that remembers your choice, and the playful Component Kit look.",
       decision:
         "Accessibility built in from the start, not added later: AA color contrast in both themes, 44px touch targets, visible keyboard focus and reduced-motion support, checked with automated testing.",
-      next: "Carry the Component Kit tokens back into the design system and dashboard, so all three projects share one look.",
+      next: "Publish the design system as an installable package, so one token change updates all three projects at once instead of keeping separate copies.",
     },
     liveUrl: "https://03-portfolio-three.vercel.app/",
     repoUrl: "https://github.com/Mirinda-Bennett-dev/03-portfolio",
