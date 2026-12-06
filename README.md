@@ -1,76 +1,41 @@
-# React + TypeScript + Vite 
+# Mirinda Bennett — Portfolio
+
 > **🚀 [Live Demo](https://03-portfolio-three.vercel.app/)**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page portfolio for my UI engineering work, built with React, TypeScript, Vite, and the
+design tokens from my [design system](https://01-design-system.vercel.app).
 
-Currently, two official plugins are available:
+## Page structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The sticky header links to every section and highlights the one you're reading.
 
-## React Compiler
+| Section | What a visitor finds |
+| --- | --- |
+| **Hero** | Name, role, availability, and one-click links to work and contact |
+| **Work** (`#work`) | Featured projects with highlights, tech stack, live demo, and code |
+| **Skills** (`#skills`) | Tools and techniques, grouped by category |
+| **Contact** (`#contact`) | Email and GitHub |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
 ```
+src/
+  data/portfolio.ts     ← all content: profile, nav, projects, skills (edit here)
+  sections/             ← one component per page section (Hero, Work, Skills, Contact)
+  components/           ← reusable UI: SiteHeader, SiteFooter, ProjectCard, Badge, ThemeToggle…
+  hooks/useActiveSection.ts  ← highlights the current section in the nav
+  index.css             ← design tokens, themes, and layout styles
+```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+**Adding a project:** add an entry to `projects` in `src/data/portfolio.ts`.
+**Adding a section:** create it in `src/sections/`, give it an `id`, render it in `App.tsx`, and
+add `{ id, label }` to `navItems` so it shows up in the header and footer.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Development
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev      # start local dev server
+npm run build    # type-check and build for production
+npm run lint
 ```
