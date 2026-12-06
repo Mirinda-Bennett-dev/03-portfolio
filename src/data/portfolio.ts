@@ -15,6 +15,9 @@ export type NavItem = { id: string; label: string };
 
 export const profile = {
   name: "Mirinda Bennett",
+  // Hero headline: the highlighted part is shown in the accent color.
+  headline: "Hi, I’m Mirinda. I\u00a0create", // non-breaking space keeps "I create" together
+  headlineHighlight: "UI building blocks.",
   role: "UI Engineer & Front-End Developer",
   pitch:
     "I design and build reusable component systems — and the products that use them. React, TypeScript, and a deep love for clean, consistent interfaces.",
@@ -53,8 +56,8 @@ export const projects: Project[] = [
   },
 ];
 
-export const skillGroups: { label: string; tone: "blue" | "green" | "amber"; items: string[] }[] = [
-  { label: "Languages & Frameworks", tone: "blue", items: ["React", "TypeScript", "Responsive Layouts"] },
-  { label: "Design Systems", tone: "green", items: ["Design Tokens", "Dark Mode"] },
-  { label: "Tooling", tone: "amber", items: ["Vite", "Git & GitHub"] },
+export const skillGroups: { label: string; tone: "violet" | "lime" | "plain"; items: string[] }[] = [
+  { label: "Languages & Frameworks", tone: "violet", items: ["React", "TypeScript", "Responsive Layouts"] },
+  { label: "Design Systems", tone: "lime", items: ["Design Tokens", "Dark Mode"] },
+  { label: "Tooling", tone: "plain", items: ["Vite", "Git & GitHub"] },
 ];

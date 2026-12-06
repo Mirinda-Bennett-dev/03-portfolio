@@ -24,7 +24,8 @@ src/
   sections/             ← one component per page section (Hero, Work, Skills, Contact)
   components/           ← reusable UI: SiteHeader, SiteFooter, ProjectCard, Badge, ThemeToggle…
   hooks/useActiveSection.ts  ← highlights the current section in the nav
-  index.css             ← design tokens, themes, and layout styles
+  styles/tokens.css     ← design tokens: colors, font, borders, shadows (light + dark)
+  index.css             ← layout and component styles (uses only tokens)
 ```
 
 **Adding a project:** add an entry to `projects` in `src/data/portfolio.ts`.

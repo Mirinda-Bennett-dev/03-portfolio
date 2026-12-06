@@ -7,6 +7,23 @@ function getInitialDark() {
   return document.documentElement.getAttribute("data-theme") === "dark";
 }
 
+function MoonIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    </svg>
+  );
+}
+
+function SunIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  );
+}
+
 function ThemeToggle() {
   const [dark, setDark] = useState(getInitialDark);
 
@@ -25,26 +42,11 @@ function ThemeToggle() {
     }
   };
 
+  const label = dark ? "Switch to light theme" : "Switch to dark theme";
+
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      title={dark ? "Switch to light theme" : "Switch to dark theme"}
-      style={{
-        width: "36px",
-        height: "36px",
-        borderRadius: "999px",
-        border: "1px solid var(--border-subtle)",
-        backgroundColor: "transparent",
-        color: "var(--color-text)",
-        cursor: "pointer",
-        fontSize: "16px",
-        lineHeight: 1,
-        flexShrink: 0,
-      }}
-    >
-      <span aria-hidden="true">{dark ? "☀" : "☾"}</span>
+    <button type="button" className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
+      {dark ? <SunIcon /> : <MoonIcon />}
     </button>
   );
 }

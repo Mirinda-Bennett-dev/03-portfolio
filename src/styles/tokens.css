@@ -1,0 +1,69 @@
+/*
+ * Design tokens — "Component Kit"
+ * Every color, font, border, radius and shadow the site uses comes from here.
+ * Light and dark share the same token names; only the values change.
+ * All text/background pairs meet WCAG AA contrast (4.5:1 for text) in both themes.
+ */
+
+:root {
+  /* 1. COLORS (Light Theme) */
+  --color-bg: #fffdf7; /* warm off-white page */
+  --color-surface: #ffffff; /* cards, header */
+  --color-text: #17131f; /* near-black ink */
+  --color-text-muted: #574f66; /* secondary text */
+  --color-border: #17131f; /* chunky outlines */
+
+  --color-primary: #6d28d9; /* violet: main actions & highlights */
+  --color-on-primary: #ffffff; /* text on violet */
+  --color-primary-soft: #ede6ff; /* violet tint fill */
+
+  --color-accent: #c6f432; /* lime: fills only, never text */
+  --color-on-accent: #17131f; /* text on lime (both themes) */
+
+  --color-shadow: #17131f; /* offset "sticker" shadow */
+
+  /* 2. SPACING (The Design Math) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 64px;
+
+  /* 3. TYPOGRAPHY */
+  --font-main: "Bricolage Grotesque Variable", system-ui, -apple-system, sans-serif;
+  --text-body: 1rem; /* 16px minimum for reading text */
+  --text-small: 0.875rem;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-heavy: 800;
+
+  /* 4. SHAPE */
+  --border-width: 2px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --shadow-pop: 3px 3px 0 var(--color-shadow);
+  --shadow-pop-hover: 5px 5px 0 var(--color-shadow);
+
+  /* 5. ACCESSIBILITY */
+  --target-min: 44px; /* minimum touch target */
+  --focus-ring: 3px solid var(--color-primary);
+}
+
+/* Dark Theme: same labels, new paint */
+[data-theme="dark"] {
+  --color-bg: #15121c;
+  --color-surface: #221d2e;
+  --color-text: #f5f3ff;
+  --color-text-muted: #b8afcb;
+  --color-border: #f5f3ff;
+
+  --color-primary: #c4b5fd;
+  --color-on-primary: #15121c;
+  --color-primary-soft: #2e2540;
+
+  --color-accent: #c6f432;
+  --color-on-accent: #17131f;
+
+  --color-shadow: #c4b5fd;
+}
