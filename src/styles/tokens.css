@@ -22,6 +22,9 @@
 
   --color-shadow: #17131f; /* offset "sticker" shadow */
 
+  --color-positive: #15803d; /* good news text (always paired with an icon or words) */
+  --color-negative: #b91c1c; /* bad news text (always paired with an icon or words) */
+
   /* 2. SPACING (The Design Math) */
   --space-xs: 4px;
   --space-sm: 8px;
@@ -66,4 +69,7 @@
   --color-on-accent: #17131f;
 
   --color-shadow: #c4b5fd;
+
+  --color-positive: #4ade80;
+  --color-negative: #fca5a5;
 }
