@@ -40,6 +40,8 @@ export const profile = {
   email: "mindym.8787@gmail.com",
   github: "https://github.com/Mirinda-Bennett-dev",
   linkedin: "https://www.linkedin.com/in/mirinda-bennett-ab2334289/",
+  // Public résumé (no phone numbers). Replace the file in /public to update it.
+  resume: "/Mirinda-Bennett-Resume.pdf",
 };
 
 // Order here is the order of the page and the navigation.
