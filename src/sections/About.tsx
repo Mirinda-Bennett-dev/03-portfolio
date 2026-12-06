@@ -1,5 +1,5 @@
 import Badge from "../components/Badge";
-import { about } from "../data/portfolio";
+import { about, profile } from "../data/portfolio";
 
 function About() {
   return (
@@ -12,6 +12,9 @@ function About() {
           {about.paragraphs.map((text) => (
             <p key={text}>{text}</p>
           ))}
+          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="pill-link about__resume">
+            View my résumé (PDF) ↗<span className="sr-only"> (opens in new tab)</span>
+          </a>
         </div>
         <div className="about__toolkit">
           <h3 className="about__label">Toolkit</h3>

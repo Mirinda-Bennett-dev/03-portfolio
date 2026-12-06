@@ -13,8 +13,8 @@ The sticky header links to every section and highlights the one you're reading.
 | --- | --- |
 | **Hero** | Name, role, availability, and one-click links to work and contact |
 | **Work** (`#work`) | Three projects as numbered chapters: screenshot, short case study, tech stack, live demo, and code |
-| **About** (`#about`) | Background, location, availability, and toolkit |
-| **Contact** (`#contact`) | Email, LinkedIn, and GitHub |
+| **About** (`#about`) | Background, location, availability, toolkit, and résumé |
+| **Contact** (`#contact`) | Email, LinkedIn, GitHub, and résumé (PDF) |
 
 ## Project structure
 
@@ -29,6 +29,7 @@ src/
   index.css             ← layout and component styles (uses only tokens)
 ```
 
+**Updating the résumé:** replace `public/Mirinda-Bennett-Resume.pdf` with a new file of the same name (keep phone numbers out of the public copy).
 **Adding a project:** add an entry to `projects` in `src/data/portfolio.ts`.
 **Adding a section:** create it in `src/sections/`, give it an `id`, render it in `App.tsx`, and
 add `{ id, label }` to `navItems` so it shows up in the header and footer.

@@ -453,9 +453,12 @@ button:focus-visible {
   line-height: 1.7;
 }
 
-.about__text p:last-child {
-  margin-bottom: 0;
+.about__text p:last-of-type {
   font-weight: var(--weight-semibold);
+}
+
+.about__resume {
+  margin-top: var(--space-sm);
 }
 
 .about__toolkit {

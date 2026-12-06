@@ -18,6 +18,9 @@ function Contact() {
         <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn--secondary">
           GitHub ↗<span className="sr-only"> (opens in new tab)</span>
         </a>
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn--secondary">
+          Résumé (PDF) ↗<span className="sr-only"> (opens in new tab)</span>
+        </a>
       </div>
     </section>
   );
