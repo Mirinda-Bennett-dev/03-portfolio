@@ -1,35 +1,39 @@
-import Card from "./Card";
+import type { Project } from "../data/portfolio";
+import Badge from "./Badge";
 
-type ProjectCardProps = {
-  title: string;
-  description: string;
-  liveUrl: string;
-  repoUrl: string;
-};
+function ProjectCard({ project }: { project: Project }) {
+  const { title, summary, highlights, stack, liveUrl, repoUrl } = project;
 
-function ProjectCard({ title, description, liveUrl, repoUrl }: ProjectCardProps) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-md)", minWidth: "280px" }}>
-      <Card title={title} text={description} />
-      <div style={{ display: "flex", gap: "var(--space-lg)", padding: "0 var(--space-lg)" }}>
-        <a
-          href={liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ color: "var(--color-primary)", fontWeight: 600, textDecoration: "none", fontSize: "14px" }}
-        >
-          🚀 Live Demo
+    <article className="project-card">
+      <h3 className="project-card__title">{title}</h3>
+      <p className="project-card__summary">{summary}</p>
+      <ul className="project-card__highlights">
+        {highlights.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <ul className="tag-list" aria-label="Tech stack">
+        {stack.map((tech) => (
+          <li key={tech}>
+            <Badge label={tech} tone="blue" />
+          </li>
+        ))}
+      </ul>
+      <div className="project-card__links">
+        <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="project-card__link">
+          Live demo ↗<span className="sr-only"> for {title} (opens in new tab)</span>
         </a>
         <a
           href={repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "var(--color-text-muted)", fontWeight: 600, textDecoration: "none", fontSize: "14px" }}
+          className="project-card__link project-card__link--muted"
         >
-          View Code
+          View code ↗<span className="sr-only"> for {title} (opens in new tab)</span>
         </a>
       </div>
-    </div>
+    </article>
   );
 }
 
