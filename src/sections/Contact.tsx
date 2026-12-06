@@ -6,14 +6,17 @@ function Contact() {
       <header className="section__header">
         <h2 id="contact-title" className="section__title">Let's Work Together</h2>
         <p className="section__intro">
-          I am open to junior front-end and UI engineering roles. If you are building something
-          thoughtful, I would love to help.
+          If you are building something thoughtful, I would love to help. Reach out by email, or
+          connect with me on LinkedIn.
         </p>
       </header>
       <div className="btn-row">
         <a href={`mailto:${profile.email}`} className="btn btn--primary">Email me</a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn--secondary">
+          LinkedIn ↗<span className="sr-only"> (opens in new tab)</span>
+        </a>
         <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn--secondary">
-          GitHub profile ↗
+          GitHub ↗<span className="sr-only"> (opens in new tab)</span>
         </a>
       </div>
     </section>

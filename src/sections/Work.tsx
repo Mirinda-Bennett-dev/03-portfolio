@@ -1,18 +1,16 @@
-import ProjectCard from "../components/ProjectCard";
-import { projects } from "../data/portfolio";
+import ProjectChapter from "../components/ProjectChapter";
+import { projects, workIntro } from "../data/portfolio";
 
 function Work() {
   return (
     <section id="work" className="section" aria-labelledby="work-title">
       <header className="section__header">
         <h2 id="work-title" className="section__title">Featured Work</h2>
-        <p className="section__intro">
-          A design system and the product built on top of it — each with a live demo and source code.
-        </p>
+        <p className="section__intro">{workIntro}</p>
       </header>
-      <div className="project-grid">
+      <div className="chapter-list">
         {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+          <ProjectChapter key={project.id} project={project} />
         ))}
       </div>
     </section>
