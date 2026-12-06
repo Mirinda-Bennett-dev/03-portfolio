@@ -1,26 +1,28 @@
 type BadgeProps = {
   label: string;
-  tone?: "blue" | "green" | "amber";
+  tone?: "violet" | "lime" | "plain";
 };
 
-function Badge({ label, tone = "blue" }: BadgeProps) {
-  const colors = {
-    blue: { bg: "rgba(37, 99, 235, 0.12)", text: "#2563eb" },
-    green: { bg: "rgba(22, 163, 74, 0.12)", text: "#16a34a" },
-    amber: { bg: "rgba(217, 119, 6, 0.12)", text: "#d97706" },
-  };
+// Colors come from design tokens, so badges follow light/dark automatically.
+const tones = {
+  violet: { bg: "var(--color-primary-soft)", text: "var(--color-text)" },
+  lime: { bg: "var(--color-accent)", text: "var(--color-on-accent)" },
+  plain: { bg: "var(--color-surface)", text: "var(--color-text)" },
+};
 
-  const c = colors[tone];
+function Badge({ label, tone = "violet" }: BadgeProps) {
+  const c = tones[tone];
 
   return (
     <span
       style={{
         display: "inline-block",
         padding: "4px 12px",
-        borderRadius: "999px",
+        border: "var(--border-width) solid var(--color-border)",
+        borderRadius: "var(--radius-pill)",
         backgroundColor: c.bg,
         color: c.text,
-        fontSize: "13px",
+        fontSize: "14px",
         fontWeight: 600,
       }}
     >

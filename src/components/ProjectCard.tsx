@@ -16,7 +16,7 @@ function ProjectCard({ project }: { project: Project }) {
       <ul className="tag-list" aria-label="Tech stack">
         {stack.map((tech) => (
           <li key={tech}>
-            <Badge label={tech} tone="blue" />
+            <Badge label={tech} tone="violet" />
           </li>
         ))}
       </ul>
@@ -28,7 +28,7 @@ function ProjectCard({ project }: { project: Project }) {
           href={repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="project-card__link project-card__link--muted"
+          className="project-card__link project-card__link--secondary"
         >
           View code ↗<span className="sr-only"> for {title} (opens in new tab)</span>
         </a>
