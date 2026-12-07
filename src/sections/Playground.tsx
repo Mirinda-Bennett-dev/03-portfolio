@@ -12,6 +12,7 @@ import {
 import { contrastRatio } from "../utils/contrast";
 
 type Option = { id: string; label: string; swatch?: string };
+type Choice = { paintId: string; shapeId: string; shadowId: string };
 
 // A group of radio buttons styled as pills. Native radios keep keyboard and screen reader support.
 function Segmented({
@@ -57,23 +58,16 @@ function getSiteMode(): Mode {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
-function Playground() {
-  const [mode, setMode] = useState<Mode>(getSiteMode);
-  const [paintId, setPaintId] = useState(playgroundDefaults.paint);
-  const [shapeId, setShapeId] = useState(playgroundDefaults.shape);
-  const [shadowId, setShadowId] = useState(playgroundDefaults.shadow);
-  const [status, setStatus] = useState("");
-
+// Every value the preview reads. Changing a control only changes this list.
+function buildTokens(mode: Mode, { paintId, shapeId, shadowId }: Choice): Record<string, string> {
   const paint = paints.find((p) => p.id === paintId)![mode];
   const shape = shapes.find((s) => s.id === shapeId)!;
-  const shadow = shadows.find((s) => s.id === shadowId)!;
+  const { offset } = shadows.find((s) => s.id === shadowId)!;
   const neutrals = modeColors[mode];
-
   const shadowColor = mode === "dark" ? paint.primary : neutrals["--color-border"];
-  const shadowValue = (offset: number) => (offset ? `${offset}px ${offset}px 0 ${shadowColor}` : "none");
+  const shadow = (px: number) => (offset ? `${px}px ${px}px 0 ${shadowColor}` : "none");
 
-  // Every value the preview reads. Changing a control only changes this list.
-  const tokens: Record<string, string> = {
+  return {
     ...neutrals,
     "--color-primary": paint.primary,
     "--color-on-primary": paint.onPrimary,
@@ -81,59 +75,72 @@ function Playground() {
     "--color-shadow": shadowColor,
     "--radius-sm": shape.radiusSm,
     "--radius-md": shape.radiusMd,
-    "--shadow-pop": shadowValue(shadow.offset),
-    "--shadow-pop-hover": shadowValue(shadow.offset ? shadow.offset + 2 : 0),
+    "--shadow-pop": shadow(offset),
+    "--shadow-pop-hover": shadow(offset + 2),
   };
+}
 
-  const shownTokens = [
-    "--color-primary",
-    "--color-on-primary",
-    "--color-primary-soft",
-    "--color-bg",
-    "--color-surface",
-    "--color-text",
-    "--radius-sm",
-    "--radius-md",
-    "--shadow-pop",
-  ];
+const shownTokens = [
+  "--color-primary",
+  "--color-on-primary",
+  "--color-primary-soft",
+  "--color-bg",
+  "--color-surface",
+  "--color-text",
+  "--radius-sm",
+  "--radius-md",
+  "--shadow-pop",
+];
+
+const defaultChoice: Choice = {
+  paintId: playgroundDefaults.paint,
+  shapeId: playgroundDefaults.shape,
+  shadowId: playgroundDefaults.shadow,
+};
+
+function Playground() {
+  const [mode, setMode] = useState<Mode>(getSiteMode);
+  const [choice, setChoice] = useState<Choice>(defaultChoice);
+  const [controlStatus, setControlStatus] = useState("");
+  const [previewStatus, setPreviewStatus] = useState("");
+
+  const choose = (change: Partial<Choice>) => setChoice((current) => ({ ...current, ...change }));
+
+  const tokens = buildTokens(mode, choice);
+  // "Changed" compares against the site's own look in the same mode.
+  const baseline = buildTokens(mode, defaultChoice);
+  const changed = shownTokens.filter((name) => tokens[name] !== baseline[name]);
 
   const checks = [
-    { label: "Button text on primary", fg: paint.onPrimary, bg: paint.primary },
-    { label: "Primary text on page", fg: paint.primary, bg: neutrals["--color-bg"] },
-    { label: "Body text on soft fill", fg: neutrals["--color-text"], bg: paint.soft },
+    { label: "Button text on accent", fg: tokens["--color-on-primary"], bg: tokens["--color-primary"] },
+    { label: "Accent text on background", fg: tokens["--color-primary"], bg: tokens["--color-bg"] },
+    { label: "Text on tinted fill", fg: tokens["--color-text"], bg: tokens["--color-primary-soft"] },
   ].map((check) => {
     const ratio = contrastRatio(check.fg, check.bg);
     return { ...check, ratio, pass: ratio >= 4.5 };
   });
 
-  const isDefault =
-    paintId === playgroundDefaults.paint &&
-    shapeId === playgroundDefaults.shape &&
-    shadowId === playgroundDefaults.shadow &&
-    mode === getSiteMode();
+  const isDefault = changed.length === 0 && mode === getSiteMode();
 
   const reset = () => {
     setMode(getSiteMode());
-    setPaintId(playgroundDefaults.paint);
-    setShapeId(playgroundDefaults.shape);
-    setShadowId(playgroundDefaults.shadow);
-    setStatus("Reset to the site’s own tokens.");
+    setChoice(defaultChoice);
+    setControlStatus("Back to the site’s own tokens.");
   };
 
   const copyCss = async () => {
     const lines = Object.entries(tokens).map(([name, value]) => `  ${name}: ${value};`);
-    const css = `:root {\n${lines.join("\n")}\n}\n`;
     try {
-      await navigator.clipboard.writeText(css);
-      setStatus("Copied these tokens as CSS.");
+      await navigator.clipboard.writeText(`:root {\n${lines.join("\n")}\n}\n`);
+      setControlStatus("Copied these tokens as CSS.");
     } catch {
-      setStatus("Copy isn’t available in this browser.");
+      setControlStatus("Copy isn’t available in this browser.");
     }
   };
 
   const stageStyle = {
     ...tokens,
-    // Resolve the focus ring here so it follows the preview's paint, not the page's.
+    // Resolve the focus ring here so it follows the preview's accent, not the page's.
     "--focus-ring": "3px solid var(--color-primary)",
   } as CSSProperties;
 
@@ -141,13 +148,17 @@ function Playground() {
     <section id="playground" className="section" aria-labelledby="playground-title">
       <header className="section__header">
         <h2 id="playground-title" className="section__title">Playground</h2>
-        <p className="section__intro">{playgroundIntro}</p>
+        <p className="section__intro">
+          {playgroundIntro.before}
+          <a href={playgroundIntro.link.href} className="text-link">{playgroundIntro.link.text}</a>
+          {playgroundIntro.after}
+        </p>
       </header>
 
       <div className="playground">
         <div className="playground__controls">
           <Segmented
-            legend="Mode"
+            legend="Preview mode"
             options={[
               { id: "light", label: "Light" },
               { id: "dark", label: "Dark" },
@@ -156,42 +167,41 @@ function Playground() {
             onChange={(id) => setMode(id as Mode)}
           />
           <Segmented
-            legend="Paint"
+            legend="Accent color"
             options={paints.map((p) => ({ id: p.id, label: p.label, swatch: p[mode].primary }))}
-            value={paintId}
-            onChange={setPaintId}
+            value={choice.paintId}
+            onChange={(paintId) => choose({ paintId })}
           />
-          <Segmented legend="Corners" options={shapes} value={shapeId} onChange={setShapeId} />
-          <Segmented legend="Shadow" options={shadows} value={shadowId} onChange={setShadowId} />
+          <Segmented legend="Corners" options={shapes} value={choice.shapeId} onChange={(shapeId) => choose({ shapeId })} />
+          <Segmented legend="Shadow" options={shadows} value={choice.shadowId} onChange={(shadowId) => choose({ shadowId })} />
 
           <div className="playground__actions">
             <button type="button" className="btn btn--secondary" onClick={reset} disabled={isDefault}>
               Reset
             </button>
-            <button type="button" className="btn btn--secondary" onClick={copyCss}>
+            <button type="button" className="text-button" onClick={copyCss}>
               Copy CSS
             </button>
           </div>
-          <p className="playground__status" role="status">{status}</p>
+          <p className="playground__status" role="status">{controlStatus}</p>
         </div>
 
         {/* The preview: real site styles, reading the tokens set on this element. */}
-        <div className="playground__stage" style={stageStyle} aria-label="Live preview" role="region">
+        <div className="playground__stage" style={stageStyle} role="region" aria-label="Live preview">
           <div className="preview-card">
             <div className="tag-list">
-              <Badge label="Design System" tone="violet" />
+              <Badge label="Team" tone="violet" />
               <Badge label="New" tone="lime" />
             </div>
             <h3 className="preview-card__title">Invite a teammate</h3>
-            <p className="preview-card__text">
-              Same components, new paint. Every color, corner and shadow here comes from a token.
-            </p>
+            <p className="preview-card__text">They’ll get an email with a link to join your workspace.</p>
             <form
               className="preview-form"
               onSubmit={(event) => {
                 event.preventDefault();
-                setStatus("Preview only: nothing was sent.");
+                setPreviewStatus("Preview only: nothing was sent.");
               }}
+              onReset={() => setPreviewStatus("")}
             >
               <label className="field">
                 <span className="field__label">Email</span>
@@ -201,6 +211,7 @@ function Playground() {
                 <button type="submit" className="btn btn--primary">Send invite</button>
                 <button type="reset" className="btn btn--secondary">Clear</button>
               </div>
+              <p className="preview-form__status" role="status">{previewStatus}</p>
             </form>
           </div>
 
@@ -216,26 +227,7 @@ function Playground() {
 
       <div className="playground__details">
         <div className="playground__panel">
-          <h3 className="about__label">Tokens in use</h3>
-          <dl className="token-list">
-            {shownTokens.map((name) => (
-              <div key={name} className="token-list__row">
-                <dt>
-                  <code>{name}</code>
-                </dt>
-                <dd>
-                  {tokens[name].startsWith("#") && (
-                    <span className="token-list__swatch" style={{ backgroundColor: tokens[name] }} aria-hidden="true" />
-                  )}
-                  <code>{tokens[name]}</code>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="playground__panel">
-          <h3 className="about__label">Contrast check (WCAG AA)</h3>
+          <h3 className="about__label">Contrast check</h3>
           <ul className="contrast-list">
             {checks.map((check) => (
               <li key={check.label} className="contrast-list__row">
@@ -249,7 +241,36 @@ function Playground() {
               </li>
             ))}
           </ul>
+          <p className="playground__note">
+            4.5:1 is the minimum for readable text (WCAG AA). Every option passes: the system only offers colors that
+            meet it, so you can’t pick an unreadable one.
+          </p>
         </div>
+
+        <details className="playground__panel token-details">
+          <summary className="token-details__summary">
+            Tokens in use
+            <span className="token-details__count">
+              {changed.length === 0 ? "none changed" : `${changed.length} changed`}
+            </span>
+          </summary>
+          <dl className="token-list">
+            {shownTokens.map((name) => (
+              <div key={name} className="token-list__row">
+                <dt>
+                  <code>{name}</code>
+                  {changed.includes(name) && <span className="token-list__changed">changed</span>}
+                </dt>
+                <dd>
+                  {tokens[name].startsWith("#") && (
+                    <span className="token-list__swatch" style={{ backgroundColor: tokens[name] }} aria-hidden="true" />
+                  )}
+                  <code>{tokens[name]}</code>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </div>
     </section>
   );

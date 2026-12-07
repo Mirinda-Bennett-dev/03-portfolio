@@ -13,7 +13,7 @@ The sticky header links to every section and highlights the one you're reading.
 | --- | --- |
 | **Hero** | Name, role, availability, and one-click links to work and contact |
 | **Work** (`#work`) | Three projects as numbered chapters: screenshot, short case study, tech stack, live demo, and code |
-| **Playground** (`#playground`) | A live preview of my design system: switch mode, paint, corners and shadow, see the tokens change, check contrast, and copy the CSS |
+| **Playground** (`#playground`) | A live preview of my design system: switch mode, accent color, corners and shadow, check contrast, see which tokens changed, and copy the CSS |
 | **About** (`#about`) | Background, location, availability, toolkit, and résumé |
 | **Contact** (`#contact`) | Email, LinkedIn, GitHub, and résumé (PDF) |
 
@@ -36,6 +36,8 @@ src/
 **Adding a project:** add an entry to `projects` in `src/data/portfolio.ts`.
 **Adding a section:** create it in `src/sections/`, give it an `id`, render it in `App.tsx`, and
 add `{ id, label }` to `navItems` so it shows up in the header and footer.
+**Changing a color token:** `src/data/playground.ts` repeats the color values from `src/styles/tokens.css`
+so the Playground can show and check them. Update both files, or the Playground's default look will drift.
 
 ## Development
 

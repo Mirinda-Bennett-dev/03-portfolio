@@ -56,8 +56,12 @@ export const navItems: NavItem[] = [
 export const workIntro =
   "Three projects, one idea: build the system, then build with it. Each chapter reuses the pieces from the one before.";
 
-export const playgroundIntro =
-  "Try my design system for yourself. Change the mode, paint, corners and shadow: the components stay the same, only the tokens change. The contrast check updates as you go.";
+// Playground intro: the linked words point back to the design system chapter.
+export const playgroundIntro = {
+  before: "This is the ",
+  link: { text: "design system from Chapter 01", href: "#design-system" },
+  after: ", live. Change any setting: the components stay the same, and only the design tokens change.",
+};
 
 export const projects: Project[] = [
   {
