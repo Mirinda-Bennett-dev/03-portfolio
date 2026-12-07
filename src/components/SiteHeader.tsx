@@ -11,7 +11,8 @@ function SiteHeader() {
       <div className="container">
         <div className="site-header__bar">
           <a href="#top" className="site-header__brand" aria-label={`${profile.name} — back to top`}>
-            {firstName}
+            <span className="site-header__brand-full">{firstName}</span>
+            <span className="site-header__brand-short" aria-hidden="true">{firstName[0]}</span>
             <span className="site-header__brand-dot" aria-hidden="true">.</span>
           </a>
           <nav className="site-nav" aria-label="Main">
@@ -23,7 +24,14 @@ function SiteHeader() {
                     className="site-nav__link"
                     aria-current={active === item.id ? "true" : undefined}
                   >
-                    {item.label}
+                    {item.shortLabel ? (
+                      <>
+                        <span className="site-nav__label-full">{item.label}</span>
+                        <span className="site-nav__label-short">{item.shortLabel}</span>
+                      </>
+                    ) : (
+                      item.label
+                    )}
                   </a>
                 </li>
               ))}
