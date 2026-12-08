@@ -25,7 +25,8 @@ export type Project = {
   repoUrl: string;
 };
 
-export type NavItem = { id: string; label: string };
+// shortLabel (optional) replaces label on narrow phones so the header fits.
+export type NavItem = { id: string; label: string; shortLabel?: string };
 
 export const profile = {
   name: "Mirinda Bennett",
@@ -47,12 +48,20 @@ export const profile = {
 // Order here is the order of the page and the navigation.
 export const navItems: NavItem[] = [
   { id: "work", label: "Work" },
+  { id: "playground", label: "Playground", shortLabel: "Play" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
 export const workIntro =
   "Three projects, one idea: build the system, then build with it. Each chapter reuses the pieces from the one before.";
+
+// Playground intro: the linked words point back to the design system chapter.
+export const playgroundIntro = {
+  before: "This is the ",
+  link: { text: "design system from Chapter 01", href: "#design-system" },
+  after: ", live. Change any setting: the components stay the same, and only the design tokens change.",
+};
 
 export const projects: Project[] = [
   {

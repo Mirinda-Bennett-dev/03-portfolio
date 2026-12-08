@@ -3,6 +3,7 @@ import SiteHeader from "./components/SiteHeader";
 import About from "./sections/About";
 import Contact from "./sections/Contact";
 import Hero from "./sections/Hero";
+import Playground from "./sections/Playground";
 import Work from "./sections/Work";
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
       <main id="main" className="container">
         <Hero />
         <Work />
+        <Playground />
         <About />
         <Contact />
       </main>
